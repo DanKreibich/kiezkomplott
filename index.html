@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIEZKOMPLOTT – Schnitzeljagden für Teams in Berlin</title>
+<meta name="description" content="Die Schnitzeljagd für euer Team: Rätsel, Missionen und ganz viel Berlin. Teamevents, die man nicht wieder vergisst. Für 8 bis 500 Leute, drinnen & draußen.">
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500 800;font-display:swap;src:url(fonts/bricolage.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/dmsans.woff2) format('woff2')}
+</style>
+<style>
+:root{
+  --paper:#FFF4E0; --ink:#17132B; --coral:#FF5A3C; --lime:#C8F23D; --violet:#6C4BFF; --sky:#7DD3FC; --pink:#FFB3D1; --white:#fff;
+  --r:22px; --bd:3px solid var(--ink); --sh:6px 6px 0 var(--ink);
+  --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.55;font-size:18px;overflow-x:hidden;
+  background-image:radial-gradient(rgba(23,19,43,.12) 1.2px,transparent 1.2px);background-size:26px 26px}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--display);line-height:1;letter-spacing:-.025em;font-weight:800}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:96px 0;position:relative}
+.eyebrow{display:inline-block;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;background:var(--lime);border:var(--bd);border-radius:99px;padding:6px 14px;margin-bottom:22px;transform:rotate(-2deg)}
+h2{font-size:clamp(38px,6vw,70px);margin-bottom:20px}
+.lead{font-size:clamp(18px,2vw,22px);max-width:640px;opacity:.85}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 18px var(--display);text-decoration:none;border:var(--bd);border-radius:99px;padding:16px 28px;background:var(--coral);color:var(--ink);box-shadow:var(--sh);transition:transform .15s,box-shadow .15s;cursor:pointer}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.btn.alt{background:var(--white)}
+.btn.lime{background:var(--lime)}
+.btn.small{padding:10px 20px;font-size:16px;box-shadow:4px 4px 0 var(--ink)}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(255,244,224,.88);backdrop-filter:blur(10px);border-bottom:var(--bd)}
+nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font:800 26px var(--display);text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:-.03em}
+.logo i{width:30px;height:30px;background:var(--coral);border:var(--bd);border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:7px;background:var(--paper);border-radius:50%;border:2px solid var(--ink)}
+.links{display:flex;gap:30px;align-items:center;font-weight:500}
+.links a{text-decoration:none}
+.links a:not(.btn):hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--coral);text-underline-offset:5px}
+
+/* hero */
+.hero{padding:56px 0 90px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+h1{font-size:clamp(52px,8.4vw,112px);margin-bottom:28px}
+h1 .hl{display:inline-block;background:var(--lime);border:var(--bd);border-radius:18px;padding:0 .14em;transform:rotate(-2deg);margin:.04em 0}
+h1 .hl2{display:inline-block;color:var(--coral);position:relative}
+h1 .hl2::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:.12em;background:var(--ink);border-radius:9px;transform:rotate(-1deg)}
+.hero p.lead{margin-bottom:34px}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:36px;font-weight:700;font-size:15px}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust span::before{content:"✓";display:grid;place-items:center;width:22px;height:22px;background:var(--ink);color:var(--lime);border-radius:50%;font-size:13px}
+
+.mapcard{position:relative;border:var(--bd);border-radius:32px;background:#FFFBF2;box-shadow:10px 10px 0 var(--ink);aspect-ratio:1/1.05;overflow:visible;transform:rotate(2deg)}
+.mapcard svg{width:100%;height:100%;border-radius:29px}
+.route{stroke-dasharray:6 14;animation:march 1.6s linear infinite}
+@keyframes march{to{stroke-dashoffset:-40}}
+.pin{animation:bob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+.pin:nth-of-type(2){animation-delay:.3s}.pin:nth-of-type(3){animation-delay:.6s}.pin:nth-of-type(4){animation-delay:.9s}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.sticker{position:absolute;font:800 17px var(--display);border:var(--bd);border-radius:14px;padding:10px 16px;box-shadow:4px 4px 0 var(--ink);white-space:nowrap}
+.s1{background:var(--pink);top:-22px;left:-34px;transform:rotate(-8deg)}
+.s2{background:var(--sky);bottom:34px;right:-30px;transform:rotate(6deg)}
+.s3{background:var(--lime);bottom:-24px;left:30px;transform:rotate(-3deg)}
+
+/* marquee */
+.marquee{background:var(--ink);color:var(--paper);border-block:var(--bd);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:0 -20px}
+.track{display:flex;gap:44px;width:max-content;animation:slide 32s linear infinite;font:800 clamp(22px,3vw,34px) var(--display);white-space:nowrap}
+.track span:nth-child(even){color:var(--lime)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.step{background:var(--white);border:var(--bd);border-radius:var(--r);padding:32px;box-shadow:var(--sh);position:relative;transition:transform .2s}
+.step:hover{transform:rotate(-1.5deg) translateY(-4px)}
+.step:nth-child(2){background:var(--sky)}.step:nth-child(3){background:var(--pink)}
+.step .n{font:800 76px var(--display);line-height:.8;margin-bottom:18px;-webkit-text-stroke:3px var(--ink);color:transparent}
+.step h3{font-size:30px;margin-bottom:12px}
+
+/* tours */
+.tours-bg{background:var(--violet);color:var(--white);border-block:var(--bd)}
+.tours-bg .eyebrow{color:var(--ink)}
+.tour-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:26px;margin-top:56px}
+.tour{grid-column:span 2;background:var(--paper);color:var(--ink);border:var(--bd);border-radius:var(--r);padding:28px;box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column;gap:14px;transition:transform .2s}
+.tour:hover{transform:translateY(-6px) rotate(1deg)}
+.tour.wide{grid-column:span 3}
+.tour .emoji{font-size:44px;width:76px;height:76px;display:grid;place-items:center;border:var(--bd);border-radius:20px;background:var(--lime)}
+.tour:nth-child(2) .emoji{background:var(--coral)}.tour:nth-child(3) .emoji{background:var(--sky)}.tour:nth-child(4) .emoji{background:var(--pink)}.tour:nth-child(5) .emoji{background:var(--lime)}
+.tour h3{font-size:30px}
+.tour p{font-size:17px;opacity:.85;flex:1}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags span{font-weight:700;font-size:13px;border:2px solid var(--ink);border-radius:99px;padding:4px 12px;background:var(--white)}
+.custom-note{margin-top:44px;text-align:center;font:700 22px var(--display)}
+.custom-note a{color:var(--lime)}
+
+/* why */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.why-list{display:grid;gap:18px;margin-top:30px}
+.why-list li{list-style:none;display:flex;gap:16px;align-items:flex-start;background:var(--white);border:var(--bd);border-radius:18px;padding:18px 22px}
+.why-list b{font:800 22px var(--display);display:block}
+.why-list .ic{font-size:28px;flex:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.stat{border:var(--bd);border-radius:var(--r);padding:28px 24px;box-shadow:var(--sh);background:var(--lime)}
+.stat:nth-child(2){background:var(--coral);transform:rotate(2deg)}.stat:nth-child(3){background:var(--sky);transform:rotate(-2deg)}.stat:nth-child(4){background:var(--pink)}
+.stat b{display:block;font:800 clamp(40px,5vw,64px) var(--display);line-height:1;letter-spacing:-.04em}
+.stat span{font-weight:500}
+
+/* occasions */
+.occ{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.occ span{font:700 clamp(20px,2.4vw,28px) var(--display);border:var(--bd);border-radius:99px;padding:12px 26px;background:var(--white);transition:.15s;cursor:default}
+.occ span:hover{background:var(--lime);transform:rotate(-3deg) scale(1.05)}
+
+/* faq */
+.faq{max-width:820px;margin-top:44px;display:grid;gap:16px}
+details{background:var(--white);border:var(--bd);border-radius:18px;padding:0 24px;box-shadow:4px 4px 0 var(--ink)}
+summary{font:700 21px var(--display);padding:22px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:34px;line-height:1;transition:transform .2s;color:var(--coral)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 22px;opacity:.85}
+
+/* contact */
+.contact-bg{background:var(--coral);border-block:var(--bd)}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.contact-bg .eyebrow{background:var(--white)}
+.quick{display:grid;gap:14px;margin-top:30px}
+.quick a{display:flex;align-items:center;gap:14px;text-decoration:none;font:700 20px var(--display);background:var(--paper);border:var(--bd);border-radius:18px;padding:16px 20px;box-shadow:4px 4px 0 var(--ink);transition:.15s}
+.quick a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.quick small{display:block;font:400 15px var(--body);opacity:.7}
+form{background:var(--paper);border:var(--bd);border-radius:28px;padding:34px;box-shadow:10px 10px 0 var(--ink);display:grid;gap:18px;grid-template-columns:1fr 1fr}
+form .full{grid-column:1/-1}
+label{font-weight:700;font-size:15px;display:grid;gap:7px}
+input,select,textarea{font:500 17px var(--body);color:var(--ink);background:var(--white);border:var(--bd);border-radius:14px;padding:13px 15px;width:100%;outline:none;transition:box-shadow .15s}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px var(--lime)}
+textarea{min-height:110px;resize:vertical}
+.fine{font-size:14px;opacity:.7}
+.hp{position:absolute;left:-9999px}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:14px}.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ink)}.check a{text-decoration:underline}.thanks.err{background:var(--pink)}
+.thanks{display:none;grid-column:1/-1;background:var(--lime);border:var(--bd);border-radius:16px;padding:18px;font-weight:700}
+
+/* footer */
+footer{padding:48px 0;font-size:15px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+.foot nav{height:auto;gap:22px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .hero-grid,.why-grid,.contact-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .tour,.tour.wide{grid-column:span 6}
+  .links a:not(.btn){display:none}
+  .mapcard{max-width:520px;margin:20px auto 0}
+  section{padding:70px 0}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  form{grid-template-columns:1fr;padding:24px}
+  .s1{left:-6px}.s2{right:-6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+.thanks.err{background:var(--pink)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top"><i></i>Kiezkomplott</a>
+      <div class="links">
+        <a href="#ablauf">So läuft's</a>
+        <a href="#touren">Touren</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn small" href="#kontakt">Anfrage starten</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Teamevent in Berlin</span>
+      <h1>Euer Team.<br><span class="hl">Ganz Berlin.</span><br>Ein <span class="hl2">Rätsel.</span></h1>
+      <p class="lead">Schnitzeljagden, bei denen Kolleg:innen plötzlich lachen, rennen und zusammen Dinge herausfinden. Kein Stuhlkreis, kein Kennenlern-Bingo – dafür Rätsel, Missionen und Kieze, die ihr so noch nicht gesehen habt.</p>
+      <div class="cta-row">
+        <a class="btn" href="#kontakt">Unverbindlich anfragen →</a>
+        <a class="btn alt" href="#touren">Touren ansehen</a>
+      </div>
+      <div class="trust">
+        <span>8 bis 500 Personen</span>
+        <span>Deutsch & Englisch</span>
+        <span>Angebot in 24 h</span>
+      </div>
+    </div>
+
+    <div class="mapcard" aria-hidden="true">
+      <span class="sticker s1">Kein Stuhlkreis! 🙌</span>
+      <span class="sticker s2">Team Pink führt! 🏆</span>
+      <span class="sticker s3">Rätsel #3 gelöst ✓</span>
+      <svg viewBox="0 0 500 525">
+        <rect width="500" height="525" fill="#FFFBF2"/>
+        <!-- river -->
+        <path d="M-10 330 C90 280 150 380 250 330 S420 260 520 300 L520 360 C420 330 330 400 250 385 S80 345 -10 395Z" fill="#7DD3FC" stroke="#17132B" stroke-width="3"/>
+        <!-- blocks -->
+        <g fill="#C8F23D" stroke="#17132B" stroke-width="3">
+          <rect x="30" y="40" width="110" height="80" rx="14"/>
+          <rect x="170" y="30" width="80" height="110" rx="14" fill="#FFB3D1"/>
+          <rect x="285" y="50" width="150" height="70" rx="14"/>
+          <rect x="40" y="150" width="90" height="90" rx="14" fill="#FFB3D1"/>
+          <rect x="330" y="150" width="120" height="100" rx="14" fill="#FF5A3C" opacity=".35"/>
+          <rect x="60" y="420" width="130" height="80" rx="14"/>
+          <rect x="290" y="430" width="150" height="70" rx="14" fill="#FFB3D1"/>
+        </g>
+        <!-- route -->
+        <path class="route" d="M80 205 C130 190 140 150 210 160 S300 230 320 190 S380 120 400 160 S300 300 250 345 S160 420 125 440 S270 450 360 465"
+              fill="none" stroke="#17132B" stroke-width="6" stroke-linecap="round"/>
+        <!-- pins -->
+        <g font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="20" text-anchor="middle">
+          <g class="pin"><circle cx="80" cy="205" r="22" fill="#fff" stroke="#17132B" stroke-width="3"/><text x="80" y="212" fill="#17132B">1</text></g>
+          <g class="pin"><circle cx="210" cy="160" r="22" fill="#6C4BFF" stroke="#17132B" stroke-width="3"/><text x="210" y="167" fill="#fff">2</text></g>
+          <g class="pin"><circle cx="400" cy="160" r="22" fill="#FF5A3C" stroke="#17132B" stroke-width="3"/><text x="400" y="167" fill="#17132B">3</text></g>
+          <g class="pin"><circle cx="250" cy="345" r="22" fill="#fff" stroke="#17132B" stroke-width="3"/><text x="250" y="352" fill="#17132B">4</text></g>
+        </g>
+        <!-- X marks the spot -->
+        <g stroke="#FF5A3C" stroke-width="12" stroke-linecap="round"><path d="M340 442 L382 484"/><path d="M382 442 L340 484"/></g>
+        <g stroke="#17132B" stroke-width="3" stroke-linecap="round" fill="none"><path d="M340 442 L382 484" opacity=".0"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Rätsel knacken</span><span>★</span><span>Kieze entdecken</span><span>★</span><span>Teams mischen</span><span>★</span><span>Lachen bis die Füße weh tun</span><span>★</span><span>Kein Stuhlkreis</span><span>★</span>
+    <span>Rätsel knacken</span><span>★</span><span>Kieze entdecken</span><span>★</span><span>Teams mischen</span><span>★</span><span>Lachen bis die Füße weh tun</span><span>★</span><span>Kein Stuhlkreis</span><span>★</span>
+  </div>
+</div>
+
+<!-- ABLAUF -->
+<section id="ablauf">
+  <div class="wrap">
+    <span class="eyebrow rv">So läuft's</span>
+    <h2 class="rv">Ihr kommt.<br>Wir kümmern uns um den Rest.</h2>
+    <p class="lead rv">Ihr müsst nichts vorbereiten, nichts erklären und niemanden überreden. Der Plan ist so gebaut, dass auch die Skeptischsten nach 15 Minuten Feuer fangen.</p>
+    <div class="steps">
+      <div class="step rv"><div class="n">1</div><h3>Briefing & Teams</h3><p>Kurzes Kick-off am Startpunkt, bunt gemischte Teams, Spielregeln in drei Minuten. Dann geht's los – per Handy, kein App-Download nötig.</p></div>
+      <div class="step rv"><div class="n">2</div><h3>Die Jagd</h3><p>Rätsel, Foto-Missionen, Teamchallenges und kleine Überraschungen quer durch den Kiez. Live-Ranking inklusive – für den gesunden Ehrgeiz.</p></div>
+      <div class="step rv"><div class="n">3</div><h3>Finale & Siegerehrung</h3><p>Alle treffen sich am Zielort (gern mit Getränk oder Essen), Punkte werden verkündet, Fotos laufen über den Beamer. Die Geschichten dauern noch Wochen.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOUREN -->
+<section id="touren" class="tours-bg">
+  <div class="wrap">
+    <span class="eyebrow rv">Unsere Touren</span>
+    <h2 class="rv">Such dir dein Abenteuer aus.</h2>
+    <p class="lead rv" style="color:#fff">Fünf Klassiker für den Start. Jede Tour passen wir an Gruppengröße, Wetter, Budget und Teamdynamik an.</p>
+    <div class="tour-grid">
+      <article class="tour rv"><div class="emoji">🕵️</div><h3>Agent Mitte</h3><p>Geheimmission zwischen Museumsinsel, Hackescher Markt und Hinterhöfen. Codes knacken, Spuren folgen, Verräter finden.</p><div class="tags"><span>2,5 h</span><span>Rätsel-Fans</span><span>ab 8 Pers.</span></div></article>
+      <article class="tour rv"><div class="emoji">🎨</div><h3>Kreuzberg Chaos</h3><p>Street Art, Spätis und Kiez-Legenden. Foto-Challenges, Mini-Aufgaben mit Anwohner:innen und eine Prise Berliner Schnauze.</p><div class="tags"><span>3 h</span><span>Action</span><span>ab 10 Pers.</span></div></article>
+      <article class="tour rv"><div class="emoji">🧱</div><h3>Mauer & Mythen</h3><p>Geschichte, die nicht nach Schulbuch klingt: Zeitzeugen-Rätsel, versteckte Spuren und Orte, die jede:r kennt, aber niemand wirklich gesehen hat.</p><div class="tags"><span>2,5 h</span><span>Wissen</span><span>ab 8 Pers.</span></div></article>
+      <article class="tour wide rv"><div class="emoji">🍜</div><h3>Foodie Fahndung</h3><p>Eine Schnitzeljagd, die satt macht. Zwischen Rätselstationen probiert ihr euch durch Berlins beste Küchen – ideal als Highlight für Offsites und Kundenevents.</p><div class="tags"><span>3,5 h</span><span>Genuss</span><span>inkl. Kostproben</span></div></article>
+      <article class="tour wide rv"><div class="emoji">☔</div><h3>Indoor-Escape-Jagd</h3><p>Es regnet? Perfekt. Wir verwandeln euer Büro, Hotel oder Loft in einen Rätselparcours – auch für Hybrid-Teams und Winter-Events.</p><div class="tags"><span>1,5–2 h</span><span>wetterfest</span><span>bis 500 Pers.</span></div></article>
+    </div>
+    <p class="custom-note rv">Nichts dabei? <a href="#kontakt">Wir bauen euch eine Tour nach Maß →</a></p>
+  </div>
+</section>
+
+<!-- WARUM -->
+<section>
+  <div class="wrap why-grid">
+    <div>
+      <span class="eyebrow rv">Warum es funktioniert</span>
+      <h2 class="rv">Teambuilding, das keiner so nennen muss.</h2>
+      <ul class="why-list">
+        <li class="rv"><span class="ic">🤝</span><div><b>Echte Zusammenarbeit</b>Rätsel lösen sich nur gemeinsam. Rollen verschieben sich, Leute aus verschiedenen Abteilungen reden plötzlich miteinander.</div></li>
+        <li class="rv"><span class="ic">🧳</span><div><b>Null Aufwand für euch</b>Konzept, Material, Guides, Auswertung und Siegerpreise – alles aus einer Hand. Ihr gebt nur Datum und Teamgröße durch.</div></li>
+        <li class="rv"><span class="ic">♿</span><div><b>Für alle machbar</b>Rätsel statt Rennerei: Routen lassen sich barrierearm planen, Aufgaben sind für unterschiedliche Fitness- und Sprachlevel gebaut.</div></li>
+      </ul>
+    </div>
+    <div class="stats">
+      <div class="stat rv"><b>8–500</b><span>Teilnehmende pro Event</span></div>
+      <div class="stat rv"><b>2–4 h</b><span>Spielzeit, je nach Tour</span></div>
+      <div class="stat rv"><b>24 h</b><span>bis zu eurem Angebot</span></div>
+      <div class="stat rv"><b>DE / EN</b><span>auch für internationale Teams</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ANLÄSSE -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv" style="font-size:clamp(32px,4.6vw,54px)">Passt zu jedem Anlass.</h2>
+    <div class="occ rv">
+      <span>Team-Offsite</span><span>Onboarding</span><span>Sommerfest</span><span>Weihnachtsfeier</span><span>Kundenevent</span><span>Konferenz-Rahmenprogramm</span><span>Jubiläum</span><span>Neue Teams zusammenbringen</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <span class="eyebrow rv">Häufige Fragen</span>
+    <h2 class="rv">Gut zu wissen.</h2>
+    <div class="faq">
+      <details class="rv"><summary>Was kostet eine Schnitzeljagd?</summary><p>Das hängt von Gruppengröße, Dauer und Extras ab. Schickt uns kurz eure Eckdaten – ihr bekommt innerhalb von 24 Stunden ein transparentes Angebot, ohne Verpflichtung.</p></details>
+      <details class="rv"><summary>Brauchen die Teilnehmenden eine App?</summary><p>Nein. Alles läuft im Handybrowser, ein Link oder QR-Code reicht. Gedruckte Rätselhefte gibt es auf Wunsch als Offline-Variante.</p></details>
+      <details class="rv"><summary>Was, wenn es regnet?</summary><p>Berlin-Wetter kennen wir. Jede Tour hat einen Plan B, und unsere Indoor-Variante funktioniert in Büros, Lofts und Hotels.</p></details>
+      <details class="rv"><summary>Wie viel müssen wir vorbereiten?</summary><p>Fast nichts. Ihr nennt uns Datum, Teamgröße und Wünsche – Konzept, Material, Begleitung und Auswertung übernehmen wir. Auf Wunsch binden wir eure Firmenwerte oder Insider ein.</p></details>
+      <details class="rv"><summary>Können auch Menschen mit Mobilitätseinschränkung mitmachen?</summary><p>Ja. Wir planen barrierearme Routen und passen Aufgaben an. Sagt uns einfach vorab Bescheid.</p></details>
+      <details class="rv"><summary>Wie früh sollten wir anfragen?</summary><p>Ideal sind 3–4 Wochen. Kurzfristig geht oft auch etwas – fragt einfach nach, vor allem außerhalb der Hochsaison im Sommer und der Weihnachtszeit.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt" class="contact-bg">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow rv">Kontakt</span>
+      <h2 class="rv">Lasst uns euer Event bauen.</h2>
+      <p class="lead rv" style="opacity:1">Sagt uns grob, was ihr vorhabt. Wir melden uns innerhalb von 24 Stunden mit Ideen und einem Angebot.</p>
+      <div class="quick rv">
+        <a id="mailLink" href="mailto:hallo@kiezkomplott.de"><span style="font-size:28px">✉️</span><span>hallo@kiezkomplott.de<small>Direkt schreiben</small></span></a>
+        <a id="waLink" href="https://wa.me/491234567890" target="_blank" rel="noopener"><span style="font-size:28px">💬</span><span>WhatsApp<small>Kurze Frage? Kurze Antwort.</small></span></a>
+        <a id="callLink" href="#" target="_blank" rel="noopener"><span style="font-size:28px">📞</span><span>15-Min-Kennenlerncall buchen<small>Terminlink hier eintragen</small></span></a>
+      </div>
+    </div>
+
+    <form id="form" class="rv" novalidate>
+      <label>Name<input name="name" required autocomplete="name" placeholder="Vor- und Nachname"></label>
+      <label>Firma<input name="firma" autocomplete="organization" placeholder="Firmenname"></label>
+      <label class="full">E-Mail<input name="email" type="email" required autocomplete="email" placeholder="du@firma.de"></label>
+      <label>Teamgröße
+        <select name="groesse">
+          <option>8–15 Personen</option><option>16–30 Personen</option><option>31–60 Personen</option><option>61–150 Personen</option><option>150+ Personen</option>
+        </select>
+      </label>
+      <label>Wunschtermin<input name="termin" placeholder="z. B. Mitte Mai"></label>
+      <label class="full">Welche Tour reizt euch?
+        <select name="tour">
+          <option>Weiß ich noch nicht – überrascht uns</option><option>Agent Mitte</option><option>Kreuzberg Chaos</option><option>Mauer & Mythen</option><option>Foodie Fahndung</option><option>Indoor-Escape-Jagd</option><option>Individuelle Tour</option>
+        </select>
+      </label>
+      <label class="full">Noch was?<textarea name="msg" placeholder="Anlass, Wünsche, Budgetrahmen, internationale Gäste …"></textarea></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="full"><button class="btn lime" type="submit" style="width:100%;justify-content:center">Anfrage abschicken 🚀</button></div>
+      <label class="full check"><input type="checkbox" name="consent" required><span>Ich habe die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden.</span></label>
+      <div class="thanks" id="thanks" role="status">Danke dir! Wir melden uns innerhalb von 24 Stunden bei dir. 🎉</div>
+      <div class="thanks err" id="err" role="alert">Das hat leider nicht geklappt. Schreib uns bitte direkt an hallo@kiezkomplott.de.</div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#top"><i></i>Kiezkomplott</a>
+    <nav>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <span>© 2026 Kiezkomplott · Made in Berlin mit ❤️</span>
+  </div>
+</footer>
+
+<script>
+/* ===== Hier eure echten Daten eintragen ===== */
+const CONFIG = {
+  email: "hallo@kiezkomplott.de",
+  whatsapp: "491234567890",              // Nummer ohne + und Leerzeichen
+  bookingUrl: "",                         // z. B. Calendly-Link, leer = Link wird zur Kontaktform
+  web3formsKey: ""                        // Access Key von web3forms.com (siehe README)
+};
+/* ============================================ */
+
+document.getElementById('mailLink').href = 'mailto:' + CONFIG.email;
+document.getElementById('waLink').href = 'https://wa.me/' + CONFIG.whatsapp;
+const call = document.getElementById('callLink');
+if (CONFIG.bookingUrl) call.href = CONFIG.bookingUrl; else { call.href = '#kontakt'; call.removeAttribute('target'); }
+
+// Formular -> E-Mail (via Web3Forms). Ohne Key: Fallback auf die Mail-App.
+document.getElementById('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, d = Object.fromEntries(new FormData(f));
+  const ok = document.getElementById('thanks'), err = document.getElementById('err'), btn = f.querySelector('button');
+  ok.style.display = err.style.display = 'none';
+  if (d.website) return; // Honeypot
+  if (!d.name.trim() || !/\S+@\S+\.\S+/.test(d.email)) { (!d.name.trim() ? f.name : f.email).focus(); return; }
+  if (!d.consent) { f.consent.focus(); return; }
+  const text = `Name: ${d.name}\nFirma: ${d.firma}\nE-Mail: ${d.email}\nTeamgröße: ${d.groesse}\nWunschtermin: ${d.termin}\nTour: ${d.tour}\n\n${d.msg}`;
+  const subject = 'Anfrage Schnitzeljagd – ' + (d.firma || d.name);
+  if (!CONFIG.web3formsKey) {
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+    ok.style.display = 'block'; return;
+  }
+  btn.disabled = true;
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST', headers: {'Content-Type':'application/json', 'Accept':'application/json'},
+      body: JSON.stringify({ access_key: CONFIG.web3formsKey, subject, from_name: 'Kiezkomplott Website', replyto: d.email, name: d.name, email: d.email, firma: d.firma, teamgroesse: d.groesse, wunschtermin: d.termin, tour: d.tour, nachricht: d.msg })
+    });
+    const j = await r.json();
+    if (!j.success) throw new Error();
+    ok.style.display = 'block'; f.reset();
+  } catch (_) { err.style.display = 'block'; }
+  btn.disabled = false;
+});
+
+// Scroll-Reveal
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.12});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
