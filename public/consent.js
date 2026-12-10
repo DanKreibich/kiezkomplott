@@ -1,7 +1,7 @@
 /* Einwilligung & Google Analytics (GA4)
    Hier steht die ID des Google-Tags (GTM-XXXXXXX) oder die Measurement-ID (G-XXXXXXXXXX).
    Leer = kein Banner, kein Tracking. */
-const GA_ID = "GTM-N2P286LL";
+const GA_ID = "G-9044WYYDQ6";
 
 (function () {
   if (!GA_ID) return;
