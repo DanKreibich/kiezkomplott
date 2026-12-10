@@ -1,6 +1,7 @@
 /* Einwilligung & Google Analytics (GA4)
-   Trage hier deine Measurement-ID ein (Format G-XXXXXXXXXX). Leer = kein Banner, kein Tracking. */
-const GA_ID = "";
+   Hier steht die ID des Google-Tags (GTM-XXXXXXX) oder die Measurement-ID (G-XXXXXXXXXX).
+   Leer = kein Banner, kein Tracking. */
+const GA_ID = "GTM-N2P286LL";
 
 (function () {
   if (!GA_ID) return;
@@ -15,10 +16,17 @@ const GA_ID = "";
     gtag('consent', 'update', { analytics_storage: 'granted' });
     const s = document.createElement('script');
     s.id = 'ga-script'; s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-    document.head.appendChild(s);
-    gtag('js', new Date());
-    gtag('config', GA_ID, { anonymize_ip: true });
+    if (GA_ID.indexOf('GTM-') === 0) {
+      // Google-Tag-Container (wird erst nach Einwilligung geladen)
+      dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GA_ID;
+      document.head.appendChild(s);
+    } else {
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', GA_ID, { anonymize_ip: true });
+    }
   }
 
   const css = document.createElement('style');
