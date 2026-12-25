@@ -358,8 +358,6 @@ footer{padding:48px 0;font-size:15px}
       <p class="lead rv" style="opacity:1">Sagt uns grob, was ihr vorhabt. Wir melden uns innerhalb von 24 Stunden mit Ideen und einem Angebot.</p>
       <div class="quick rv">
         <a id="mailLink" href="mailto:hallo@kiezkomplott.de"><span style="font-size:28px">✉️</span><span>hallo@kiezkomplott.de<small>Direkt schreiben</small></span></a>
-        <a id="waLink" href="https://wa.me/491234567890" target="_blank" rel="noopener"><span style="font-size:28px">💬</span><span>WhatsApp<small>Kurze Frage? Kurze Antwort.</small></span></a>
-        <a id="callLink" href="#" target="_blank" rel="noopener"><span style="font-size:28px">📞</span><span>15-Min-Kennenlerncall buchen<small>Terminlink hier eintragen</small></span></a>
       </div>
     </div>
 
@@ -407,16 +405,11 @@ footer{padding:48px 0;font-size:15px}
 /* ===== Hier eure echten Daten eintragen ===== */
 const CONFIG = {
   email: "hallo@kiezkomplott.de",
-  whatsapp: "491234567890",              // Nummer ohne + und Leerzeichen
-  bookingUrl: "",                         // z. B. Calendly-Link, leer = Link wird zur Kontaktform
   web3formsKey: "f08b0865-c58f-4cdd-8c79-fca9e8bde2b6"                        // Access Key von web3forms.com (siehe README)
 };
 /* ============================================ */
 
 document.getElementById('mailLink').href = 'mailto:' + CONFIG.email;
-document.getElementById('waLink').href = 'https://wa.me/' + CONFIG.whatsapp;
-const call = document.getElementById('callLink');
-if (CONFIG.bookingUrl) call.href = CONFIG.bookingUrl; else { call.href = '#kontakt'; call.removeAttribute('target'); }
 
 // Formular -> E-Mail (via Web3Forms). Ohne Key: Fallback auf die Mail-App.
 document.getElementById('form').addEventListener('submit', async e => {
