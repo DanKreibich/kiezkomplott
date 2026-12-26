@@ -95,6 +95,16 @@ h1 .hl2::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:
 .track span:nth-child(even){color:var(--lime)}
 @keyframes slide{to{transform:translateX(-50%)}}
 
+/* logo wall */
+.logos{padding:72px 0 0;text-align:center}
+.logos h2{font-size:clamp(26px,3vw,34px);margin-bottom:28px}
+.logos ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.logos li{background:var(--white);border:var(--bd);border-radius:var(--r);box-shadow:var(--sh);height:128px;display:flex;align-items:center;justify-content:center;gap:14px;padding:24px}
+.logos img{width:auto;height:auto;max-width:200px;max-height:52px}
+.logos .cosmos img{max-height:56px}
+.logos .cosmos span{font:800 32px var(--display);color:#141477}
+@media (max-width:700px){.logos ul{grid-template-columns:1fr}.logos li{height:108px}}
+
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
 .step{background:var(--white);border:var(--bd);border-radius:var(--r);padding:32px;box-shadow:var(--sh);position:relative;transition:transform .2s}
@@ -364,6 +374,18 @@ footer{padding:48px 0;font-size:15px}
     <span>Rätsel knacken</span><span>★</span><span>Kieze entdecken</span><span>★</span><span>Teams mischen</span><span>★</span><span>Lachen bis die Füße weh tun</span><span>★</span><span>Kein Stuhlkreis</span><span>★</span>
   </div>
 </div>
+
+<!-- LOGOWALL -->
+<section class="logos">
+  <div class="wrap">
+    <h2 class="rv">Mit dabei aus Berlin</h2>
+    <ul class="rv">
+      <li><img src="logos/navit.png" alt="NAVIT" width="640" height="131"></li>
+      <li><img src="logos/squake.png" alt="SQUAKE" width="640" height="145"></li>
+      <li class="cosmos"><img src="logos/cosmos.svg" alt="" width="113" height="113"><span>Cosmos</span></li>
+    </ul>
+  </div>
+</section>
 
 <!-- ABLAUF -->
 <section id="ablauf">
